@@ -1,52 +1,44 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FIESTA - STANDBY</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<style>*{box-sizing:border-box}body{font-family:system-ui;background:#000;color:#fff;padding:14px;transition:background .1s}button{border:0;padding:14px;border-radius:30px;font-weight:900;margin:5px;cursor:pointer;width:100%;font-size:16px}.card{max-width:520px;margin:0 auto}.btn-rojo{background:#ff2222;color:#fff;font-size:22px;padding:20px;animation:latido 1s infinite}@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}.btn-rojo.apagado{animation:none;background:#333}input,select{background:#222;color:#fff;border:1px solid #444;padding:12px;border-radius:12px;width:100%;margin:4px 0}.opcion{background:#222;padding:14px;border-radius:14px;margin:6px 0;cursor:pointer}</style></head><body id="cuerpo"><div class="card">
+<style>*{box-sizing:border-box}body{font-family:system-ui;background:#000;color:#fff;padding:14px}button{border:0;padding:14px;border-radius:30px;font-weight:900;margin:5px;cursor:pointer;width:100%;font-size:16px}.card{max-width:520px;margin:0 auto}.btn-rojo{background:#ff2222;color:#fff;font-size:22px;padding:20px;animation:latido 1s infinite}@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}.btn-rojo.apagado{animation:none;background:#333}input,select{background:#222;color:#fff;border:1px solid #444;padding:12px;border-radius:12px;width:100%;margin:4px 0}.opcion{background:#222;padding:14px;border-radius:14px;margin:6px 0;cursor:pointer}</style></head><body id="cuerpo"><div class="card">
 <div id="pantalla-bienvenida">
 <h1 style="text-align:center">🎉 <span id="nombreFiestaTop">FIESTA DE HOY</span></h1><p style="text-align:center;color:#888">Hoy toca <b style="color:#ff8800">STANDBY EN VIVO</b></p>
 <input id="inpNombre" placeholder="TU NOMBRE" maxlength="20"><button onclick="entrar()" style="background:#00f5d4;color:#000">ENTRAR A LA FIESTA ➜</button>
-<div style="background:#1a1a00;border:1px solid #FFD600;border-radius:12px;padding:10px;text-align:center"><b>💰 POZO: <span id="pozoTop">$0</span></b><div id="repartoTop" style="font-size:12px;color:#ccc"></div></div>
+<div style="background:#1a1a00;border:1px solid #FFD600;border-radius:12px;padding:10px;text-align:center"><b>💰 POZO: <span id="pozoTop">$0</span></b></div>
 <button onclick="copiarAlias()" style="background:#222;color:#fff;border:1px solid #444">Alias: <b id="aliasTop">familygameshow</b></button>
 </div>
-
 <div id="pantalla-sala" style="display:none">
 <h2 style="text-align:center">Hola <b id="miNombre" style="color:#FFD600"></b></h2><p style="text-align:center;color:#aaa" id="mensajeTop"></p>
 <button id="btnStandby" class="btn-rojo apagado" onclick="tocarStandby()">🔴 STANDBY</button><div style="text-align:center;font-size:12px;color:#888" id="standbyInfo">Esperando...</div>
 <div id="zonaPantalla" style="background:#111;border:1px solid #333;border-radius:14px;padding:14px;text-align:center;margin:10px 0"><b id="pantallaTxt">Tu celu es parte del show</b></div>
 <div id="zonaMic" style="display:none;background:#1a0000;border:1px solid #ff2222;border-radius:14px;padding:14px;text-align:center"><h3>🎤 ¿QUIÉN CANTA?</h3><p id="micEstado"></p><button id="btnMic" onclick="pedirMic()" style="background:#ff2222;color:#fff">¡YO CANTO!</button><div id="micNivel" style="display:none"><div style="font-size:40px">🎤</div><div>VOS ESTÁS CANTANDO</div><div style="background:#222;height:12px;border-radius:20px;overflow:hidden"><div id="micBarra" style="height:100%;background:#00ff88;width:0%"></div></div></div></div>
 <div id="zonaTrivia" style="display:none;background:#001a1a;border:1px solid #00f5d4;border-radius:14px;padding:14px"><h3>🧠 TRIVIA</h3><p id="triviaPregunta" style="font-weight:900"></p><div id="triviaOpciones"></div><div id="triviaRes" style="font-weight:900"></div></div>
-<div style="background:#1a1a00;border:1px solid #FFD600;border-radius:14px;padding:12px;text-align:center"><b>💰 POZO: <span id="pozo">$0</span></b><div id="reparto" style="font-size:12px"></div><div id="ganadorPremio" style="color:#00ff88;font-weight:900"></div></div>
+<div style="background:#1a1a00;border:1px solid #FFD600;border-radius:14px;padding:12px;text-align:center"><b>💰 POZO: <span id="pozo">$0</span></b><div id="ganadorPremio" style="color:#00ff88;font-weight:900"></div></div>
 <button onclick="copiarAlias()" style="background:#222;color:#fff">🙏 COLABORAR - Alias: familygameshow</button>
 <a href="https://wa.me/5492215983871?text=Hola%20STANDBY%2C%20los%20quiero%20contratar"><button style="background:#25D366;color:#000">📲 QUIERO CONTRATARLOS</button></a>
-<button onclick="mostrarPanel()" style="background:#333;color:#fff;font-size:12px">Soy de la banda - Abrir panel</button>
+<button onclick="pedirClave()" style="background:#111;color:#555;font-size:11px">⚙️</button>
 </div>
-
 <div id="pantalla-panel" style="display:none">
-<h2>🎛️ PANEL - Solo banda</h2><input id="inpFiesta" placeholder="FIESTA DE FULANITO"><select id="selModo"><option value="pagado">PAGADO COMPLETO - 100% ganador</option><option value="descuento">PAGÓ MENOS - 50% ganador / 50% STANDBY</option><option value="gorra">A LA GORRA - 100% STANDBY</option></select><input id="inpPozo" type="number" placeholder="Pozo $"><button onclick="guardarConfig()" style="background:#FFD600;color:#000">GUARDAR CONFIG</button>
+<h2>🎛️ PANEL - Solo banda</h2>
+<div style="background:#222;border:1px solid #FFD600;border-radius:12px;padding:10px"><b>SOLO VOS VES ESTO:</b><br><span id="repartoAdmin"></span><br><span id="repartoAdmin2" style="font-size:12px;color:#aaa"></span></div>
+<input id="inpFiesta" placeholder="FIESTA DE FULANITO"><select id="selModo"><option value="pagado">PAGADO COMPLETO - 100% ganador</option><option value="descuento">PAGÓ MENOS - 50% ganador / 50% STANDBY</option><option value="gorra">A LA GORRA - 100% STANDBY</option></select><input id="inpPozo" type="number" placeholder="Pozo $"><button onclick="guardarConfig()" style="background:#FFD600;color:#000">GUARDAR CONFIG</button>
 <hr><h3>🔴 STANDBY</h3><button onclick="setPantalla('espera')" style="background:#ff2222;color:#fff">ACTIVAR STANDBY</button>
 <h3>📱 PANTALLA</h3><button onclick="setPantalla('rojo')">🔴 ROJO</button><button onclick="setPantalla('azul')">🔵 AZUL</button><button onclick="setPantalla('strobo')" style="background:#fff;color:#000">⚡ STROBO BLANCO</button><button onclick="setPantalla('normal')" style="background:#333;color:#fff">⬛ NORMAL</button>
-<h3>🎤 MIC</h3><button onclick="abrirMic()" style="background:#ff2222;color:#fff">ABRIR MIC - Primero que toca canta</button><button onclick="cerrarMic()" style="background:#333;color:#fff">Cerrar mic</button><div id="micInfo"></div>
+<h3>🎤 MIC</h3><button onclick="abrirMic()" style="background:#ff2222;color:#fff">ABRIR MIC - Primero que toca canta</button><button onclick="cerrarMic()" style="background:#333;color:#fff">Cerrar mic</button>
 <h3>🧠 TRIVIA</h3><input id="trP" placeholder="Pregunta"><input id="tr1" placeholder="Opción 1"><input id="tr2" placeholder="Opción 2"><input id="tr3" placeholder="Opción 3"><select id="trC"><option value="0">Correcta 1</option><option value="1">Correcta 2</option><option value="2">Correcta 3</option></select><button onclick="lanzarTrivia()">LANZAR TRIVIA</button><button onclick="cerrarTrivia()" style="background:#333;color:#fff">Cerrar trivia</button>
 <h3>🏆 PREMIO</h3><input id="inpGanador" placeholder="Nombre ganador"><button onclick="darPremio()" style="background:#FFD600;color:#000">DAR PREMIO</button>
 <h3>💬 MENSAJE</h3><input id="inpMensaje" placeholder="¡Levanten los celus!"><button onclick="setMensaje()">ENVIAR</button>
 <button onclick="volverSala()" style="background:#333;color:#fff">Volver a sala</button>
-</div>
-</div>
+</div></div>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCleS1OMdAEYoKArz9K7uepWb4T53G2_CM",
-  authDomain: "standby-fiesta.firebaseapp.com",
-  databaseURL: "https://standby-fiesta-default-rtdb.firebaseio.com",
-  projectId: "standby-fiesta",
-  storageBucket: "standby-fiesta.firebasestorage.app",
-  messagingSenderId: "84808329170",
-  appId: "1:84808329170:web:e9dc39d0737027b0884a0b"
-};
+const CLAVE_BANDA = "2211";
+const firebaseConfig = { apiKey: "AIzaSyCleS1OMdAEYoKArz9K7uepWb4T53G2_CM", authDomain: "standby-fiesta.firebaseapp.com", databaseURL: "https://standby-fiesta-default-rtdb.firebaseio.com", projectId: "standby-fiesta", storageBucket: "standby-fiesta.firebasestorage.app", messagingSenderId: "84808329170", appId: "1:84808329170:web:e9dc39d0737027b0884a0b" };
 firebase.initializeApp(firebaseConfig); const db = firebase.database(); const ref = db.ref('fiesta_actual');
-let NOMBRE='', miPuntaje=0, yaToque=false, yaRespondi=false, micStream=null, micAnalyser=null, stroboInt=null;
+let NOMBRE='', yaToque=false, yaRespondi=false, micStream=null, micAnalyser=null, stroboInt=null;
 function entrar(){ let n=document.getElementById('inpNombre').value.trim(); if(!n) return alert('Poné tu nombre'); NOMBRE=n.toUpperCase(); localStorage.setItem('fiesta_nombre',NOMBRE); document.getElementById('pantalla-bienvenida').style.display='none'; document.getElementById('pantalla-sala').style.display='block'; document.getElementById('miNombre').textContent=NOMBRE; db.ref('participantes/'+NOMBRE).set({puntaje:0}); }
 function copiarAlias(){ navigator.clipboard.writeText('familygameshow').then(()=>alert('Alias copiado: familygameshow')); }
-function mostrarPanel(){ document.getElementById('pantalla-sala').style.display='none'; document.getElementById('pantalla-panel').style.display='block'; }
+function pedirClave(){ let c=prompt('Clave de la banda:'); if(c===CLAVE_BANDA){ document.getElementById('pantalla-sala').style.display='none'; document.getElementById('pantalla-panel').style.display='block'; } else if(c!==null) alert('Clave incorrecta'); }
 function volverSala(){ document.getElementById('pantalla-panel').style.display='none'; document.getElementById('pantalla-sala').style.display='block'; }
 function guardarConfig(){ ref.update({nombre_fiesta:document.getElementById('inpFiesta').value.toUpperCase(), modo_cobro:document.getElementById('selModo').value, pozo:parseInt(document.getElementById('inpPozo').value||'0')}); alert('Guardado'); }
 function setPantalla(m){ let mapa={espera:{modo:'espera',color:'#330000',texto:'¡TOCÁ STANDBY!'}, rojo:{modo:'color',color:'#ff0000',texto:'🔴 PANTALLA ROJA'}, azul:{modo:'color',color:'#0000ff',texto:'🔵 PANTALLA AZUL'}, strobo:{modo:'strobo',color:'#ffffff',texto:'⚡ STROBO'}, normal:{modo:'normal',color:'#000000',texto:'Tu celu es parte del show'}}; ref.child('pantalla').set(mapa[m]); }
@@ -60,12 +52,11 @@ function cerrarTrivia(){ ref.child('trivia/activa').set(false); }
 function darPremio(){ ref.update({ganador_premio:document.getElementById('inpGanador').value}); }
 function setMensaje(){ ref.update({mensaje:document.getElementById('inpMensaje').value}); }
 function responderTrivia(i, correcta){ if(yaRespondi) return; yaRespondi=true; if(i===correcta){ db.ref('participantes/'+NOMBRE+'/puntaje').transaction(p=>(p||0)+10); document.getElementById('triviaRes').textContent='✅ ¡CORRECTO! +10'; } else document.getElementById('triviaRes').textContent='❌ Esa no era'; }
-ref.on('value', snap=>{ let e=snap.val()||{}; let pozo=e.pozo||0; let modo=e.modo_cobro||'pagado'; let rep = modo==='pagado' ? {g:pozo, s:0, t:'Pagado completo. Pozo 100% ganador'} : modo==='descuento' ? {g:Math.floor(pozo/2), s:pozo-Math.floor(pozo/2), t:'Pagó menos. 50% ganador / 50% STANDBY para compensar'} : {g:0, s:pozo, t:'A la gorra. 100% STANDBY'};
-  document.getElementById('nombreFiestaTop').textContent=e.nombre_fiesta||'FIESTA DE HOY'; document.getElementById('pozoTop').textContent='$'+pozo.toLocaleString('es-AR'); document.getElementById('repartoTop').textContent=rep.t; document.getElementById('pozo').textContent='$'+pozo.toLocaleString('es-AR'); document.getElementById('reparto').textContent=rep.t+' | Ganador $'+rep.g.toLocaleString('es-AR')+' | STANDBY $'+rep.s.toLocaleString('es-AR'); document.getElementById('mensajeTop').textContent=e.mensaje||''; if(e.ganador_premio) document.getElementById('ganadorPremio').textContent='🏆 '+e.ganador_premio+' ganó $'+rep.g;
+ref.on('value', snap=>{ let e=snap.val()||{}; let pozo=e.pozo||0; let modo=e.modo_cobro||'pagado'; let rep = modo==='pagado' ? {g:pozo, s:0, t:'Pagado completo. 100% ganador'} : modo==='descuento' ? {g:Math.floor(pozo/2), s:pozo-Math.floor(pozo/2), t:'Pagó menos. 50% / 50%'} : {g:0, s:pozo, t:'A la gorra. 100% STANDBY'};
+  document.getElementById('nombreFiestaTop').textContent=e.nombre_fiesta||'FIESTA DE HOY'; document.getElementById('pozoTop').textContent='$'+pozo.toLocaleString('es-AR'); document.getElementById('pozo').textContent='$'+pozo.toLocaleString('es-AR'); document.getElementById('mensajeTop').textContent=e.mensaje||''; document.getElementById('repartoAdmin').textContent='Pozo $'+pozo+' | Ganador $'+rep.g+' | STANDBY $'+rep.s; document.getElementById('repartoAdmin2').textContent=rep.t; if(e.ganador_premio) document.getElementById('ganadorPremio').textContent='🏆 '+e.ganador_premio+' ganó $'+rep.g;
   let p=e.pantalla||{}; let cuerpo=document.getElementById('cuerpo'); document.getElementById('btnStandby').classList.toggle('apagado', p.modo!=='espera'); if(p.modo==='strobo'){ document.getElementById('pantallaTxt').textContent='⚡ STROBO - LEVANTÁ EL CELU'; if(!stroboInt) stroboInt=setInterval(()=>{ cuerpo.style.background=cuerpo.style.background==='white'?'black':'white'; },120); } else { if(stroboInt){clearInterval(stroboInt); stroboInt=null;} cuerpo.style.background=p.color||'#000'; document.getElementById('pantallaTxt').textContent=p.texto||'Tu celu es parte del show'; }
   if(e.mic_abierto){ document.getElementById('zonaMic').style.display='block'; if(e.mic_ganador===NOMBRE){ document.getElementById('micEstado').textContent='¡SOS VOS! CANTÁ'; document.getElementById('btnMic').style.display='none'; if(!micStream) activarMic(); } else if(e.mic_ganador){ document.getElementById('micEstado').textContent='Canta: '+e.mic_ganador; document.getElementById('btnMic').style.display='none'; } else { document.getElementById('micEstado').textContent='Mic abierto. Tocá rápido!'; document.getElementById('btnMic').style.display='block'; } } else document.getElementById('zonaMic').style.display='none';
   if(e.trivia && e.trivia.activa){ document.getElementById('zonaTrivia').style.display='block'; document.getElementById('triviaPregunta').textContent=e.trivia.pregunta; let c=document.getElementById('triviaOpciones'); if(c.dataset.h!==e.trivia.pregunta){ c.dataset.h=e.trivia.pregunta; yaRespondi=false; document.getElementById('triviaRes').textContent=''; c.innerHTML=''; (e.trivia.opciones||[]).forEach((op,i)=>{ let d=document.createElement('div'); d.className='opcion'; d.textContent=op; d.onclick=()=>responderTrivia(i,e.trivia.correcta); c.appendChild(d); }); } } else document.getElementById('zonaTrivia').style.display='none';
-  if(e.participantes && e.participantes[NOMBRE]) miPuntaje=e.participantes[NOMBRE].puntaje||0;
 });
 let guardado=localStorage.getItem('fiesta_nombre'); if(guardado) document.getElementById('inpNombre').value=guardado;
 </script></body></html>

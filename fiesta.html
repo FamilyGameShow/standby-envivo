@@ -6,7 +6,7 @@
 <h1 style="text-align:center">🎉 <span id="nombreFiestaTop">FIESTA DE HOY</span></h1><p style="text-align:center;color:#888">Hoy toca <b style="color:#ff8800">STANDBY EN VIVO</b></p>
 <input id="inpNombre" placeholder="TU NOMBRE" maxlength="20"><button onclick="entrar()" style="background:#00f5d4;color:#000">ENTRAR A LA FIESTA ➜</button>
 <div style="background:#1a1a00;border:1px solid #FFD600;border-radius:12px;padding:10px;text-align:center"><b>💰 POZO: <span id="pozoTop">$0</span></b><div id="repartoTop" style="font-size:12px;color:#ccc"></div></div>
-<button onclick="copiarAlias()" style="background:#222;color:#fff;border:1px solid #444">Alias: <b id="aliasTop">standby.envivo</b></button>
+<button onclick="copiarAlias()" style="background:#222;color:#fff;border:1px solid #444">Alias: <b id="aliasTop">familygameshow</b></button>
 </div>
 
 <div id="pantalla-sala" style="display:none">
@@ -16,8 +16,8 @@
 <div id="zonaMic" style="display:none;background:#1a0000;border:1px solid #ff2222;border-radius:14px;padding:14px;text-align:center"><h3>🎤 ¿QUIÉN CANTA?</h3><p id="micEstado"></p><button id="btnMic" onclick="pedirMic()" style="background:#ff2222;color:#fff">¡YO CANTO!</button><div id="micNivel" style="display:none"><div style="font-size:40px">🎤</div><div>VOS ESTÁS CANTANDO</div><div style="background:#222;height:12px;border-radius:20px;overflow:hidden"><div id="micBarra" style="height:100%;background:#00ff88;width:0%"></div></div></div></div>
 <div id="zonaTrivia" style="display:none;background:#001a1a;border:1px solid #00f5d4;border-radius:14px;padding:14px"><h3>🧠 TRIVIA</h3><p id="triviaPregunta" style="font-weight:900"></p><div id="triviaOpciones"></div><div id="triviaRes" style="font-weight:900"></div></div>
 <div style="background:#1a1a00;border:1px solid #FFD600;border-radius:14px;padding:12px;text-align:center"><b>💰 POZO: <span id="pozo">$0</span></b><div id="reparto" style="font-size:12px"></div><div id="ganadorPremio" style="color:#00ff88;font-weight:900"></div></div>
-<button onclick="copiarAlias()" style="background:#222;color:#fff">🙏 COLABORAR - Alias: standby.envivo</button>
-<a href="https://wa.me/5492210000000?text=Hola%20STANDBY%2C%20los%20quiero%20contratar"><button style="background:#25D366;color:#000">📲 QUIERO CONTRATARLOS</button></a>
+<button onclick="copiarAlias()" style="background:#222;color:#fff">🙏 COLABORAR - Alias: familygameshow</button>
+<a href="https://wa.me/5492215983871?text=Hola%20STANDBY%2C%20los%20quiero%20contratar"><button style="background:#25D366;color:#000">📲 QUIERO CONTRATARLOS</button></a>
 <button onclick="mostrarPanel()" style="background:#333;color:#fff;font-size:12px">Soy de la banda - Abrir panel</button>
 </div>
 
@@ -33,12 +33,19 @@
 </div>
 </div>
 <script>
-// PEGÁ ACÁ TU CONFIG DE FIREBASE
-const firebaseConfig = { apiKey:"TU_API_KEY", authDomain:"standby-fiesta.firebaseapp.com", databaseURL:"https://standby-fiesta-default-rtdb.firebaseio.com", projectId:"standby-fiesta" };
+const firebaseConfig = {
+  apiKey: "AIzaSyCleS1OMdAEYoKArz9K7uepWb4T53G2_CM",
+  authDomain: "standby-fiesta.firebaseapp.com",
+  databaseURL: "https://standby-fiesta-default-rtdb.firebaseio.com",
+  projectId: "standby-fiesta",
+  storageBucket: "standby-fiesta.firebasestorage.app",
+  messagingSenderId: "84808329170",
+  appId: "1:84808329170:web:e9dc39d0737027b0884a0b"
+};
 firebase.initializeApp(firebaseConfig); const db = firebase.database(); const ref = db.ref('fiesta_actual');
 let NOMBRE='', miPuntaje=0, yaToque=false, yaRespondi=false, micStream=null, micAnalyser=null, stroboInt=null;
 function entrar(){ let n=document.getElementById('inpNombre').value.trim(); if(!n) return alert('Poné tu nombre'); NOMBRE=n.toUpperCase(); localStorage.setItem('fiesta_nombre',NOMBRE); document.getElementById('pantalla-bienvenida').style.display='none'; document.getElementById('pantalla-sala').style.display='block'; document.getElementById('miNombre').textContent=NOMBRE; db.ref('participantes/'+NOMBRE).set({puntaje:0}); }
-function copiarAlias(){ navigator.clipboard.writeText('standby.envivo').then(()=>alert('Alias copiado: standby.envivo')); }
+function copiarAlias(){ navigator.clipboard.writeText('familygameshow').then(()=>alert('Alias copiado: familygameshow')); }
 function mostrarPanel(){ document.getElementById('pantalla-sala').style.display='none'; document.getElementById('pantalla-panel').style.display='block'; }
 function volverSala(){ document.getElementById('pantalla-panel').style.display='none'; document.getElementById('pantalla-sala').style.display='block'; }
 function guardarConfig(){ ref.update({nombre_fiesta:document.getElementById('inpFiesta').value.toUpperCase(), modo_cobro:document.getElementById('selModo').value, pozo:parseInt(document.getElementById('inpPozo').value||'0')}); alert('Guardado'); }
